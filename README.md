@@ -1,8 +1,12 @@
 # ELV Network Lab
 
+[![Tests](https://github.com/faisalalsulaim-dev/elv-network-lab/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/faisalalsulaim-dev/elv-network-lab/actions/workflows/tests.yml)
+
 A Cisco Packet Tracer lab for a fictional building. It separates CCTV, access control, voice and building management on an 802.1Q trunk. Router ACLs allow each camera to exchange IPv4 traffic with the recorder at `10.44.150.10`. A Python utility audits IOS configurations and can collect backups over SSH with Netmiko.
 
 ## Topology
+
+![Logical workspace in Cisco Packet Tracer showing the router, switch, and seven ELV endpoints](docs/images/packet-tracer-topology.png)
 
 ```mermaid
 flowchart TD
@@ -59,6 +63,8 @@ python -m unittest discover -s tests -v
 ```
 
 The supplied [Packet Tracer exports](evidence/packet-tracer) are the running configurations captured after applying the [baseline](ios). To audit a changed simulation, open each IOS device and export from **Config → Settings → Running Config → Export**. Save the files as `R1.txt` and `SW1.txt` in a single directory and pass that directory to `audit`. The comparison checks ordered ACL rules, interface assignments, trunk VLANs, management and unused port settings. It ignores platform defaults outside those controls. Exit statuses are `0` for pass, `1` for drift and `2` for missing inputs or collection errors.
+
+GitHub Actions runs the Python suite and audits the included configuration exports on pushes and pull requests targeting `main`. Use Packet Tracer to rerun the ICMP probes.
 
 ## Collect and audit over SSH
 
