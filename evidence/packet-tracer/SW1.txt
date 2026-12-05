@@ -1,0 +1,210 @@
+!
+version 15.0
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname SW1
+!
+!
+!
+no ip domain-lookup
+!
+vtp mode transparent
+!
+!
+!
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+vlan 110
+ name CAM01
+!
+vlan 111
+ name CAM02
+!
+vlan 120
+ name ACCESS
+!
+vlan 130
+ name VOICE
+!
+vlan 140
+ name BMS
+!
+vlan 150
+ name RECORDING
+!
+vlan 199
+ name MANAGEMENT
+!
+vlan 999
+ name PARKING
+!
+interface FastEthernet0/1
+ description CAM01
+ switchport access vlan 110
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/2
+ description CAM02
+ switchport access vlan 111
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/3
+ description ACS01
+ switchport access vlan 120
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/4
+ description VOICE01
+ switchport access vlan 130
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/5
+ description BMS01
+ switchport access vlan 140
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/6
+ description NVR01
+ switchport access vlan 150
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/7
+ description ADMIN01
+ switchport access vlan 199
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/8
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/9
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/10
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/11
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/12
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/13
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/14
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/15
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/16
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/17
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/18
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/19
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/20
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/21
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/22
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/23
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/24
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface GigabitEthernet0/1
+ description R1-Gi0/0
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 110-111,120,130,140,150,199,999
+ switchport mode trunk
+!
+interface GigabitEthernet0/2
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan199
+ ip address 10.44.199.2 255.255.255.0
+!
+ip default-gateway 10.44.199.1
+!
+!
+!
+!
+access-list 19 permit host 10.44.199.10
+line con 0
+!
+line vty 0 4
+ access-class 19 in
+ login local
+ transport input ssh
+line vty 5 15
+ access-class 19 in
+ login local
+ transport input ssh
+!
+!
+!
+!
+end
+
