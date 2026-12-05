@@ -1,0 +1,70 @@
+hostname R1
+no ip domain-lookup
+!
+interface GigabitEthernet0/0
+ description SW1-Gi0/1
+ no ip address
+ no shutdown
+!
+interface GigabitEthernet0/0.110
+ description CAM01
+ encapsulation dot1Q 110
+ ip address 10.44.110.1 255.255.255.248
+ ip access-group CAM01-IN in
+ ip access-group CAM01-OUT out
+!
+interface GigabitEthernet0/0.111
+ description CAM02
+ encapsulation dot1Q 111
+ ip address 10.44.111.1 255.255.255.248
+ ip access-group CAM02-IN in
+ ip access-group CAM02-OUT out
+!
+interface GigabitEthernet0/0.120
+ description ACCESS
+ encapsulation dot1Q 120
+ ip address 10.44.120.1 255.255.255.0
+!
+interface GigabitEthernet0/0.130
+ description VOICE
+ encapsulation dot1Q 130
+ ip address 10.44.130.1 255.255.255.0
+!
+interface GigabitEthernet0/0.140
+ description BMS
+ encapsulation dot1Q 140
+ ip address 10.44.140.1 255.255.255.0
+!
+interface GigabitEthernet0/0.150
+ description RECORDING
+ encapsulation dot1Q 150
+ ip address 10.44.150.1 255.255.255.0
+!
+interface GigabitEthernet0/0.199
+ description MANAGEMENT
+ encapsulation dot1Q 199
+ ip address 10.44.199.1 255.255.255.0
+!
+ip access-list extended CAM01-IN
+ permit ip host 10.44.110.2 host 10.44.150.10
+ deny ip any any
+!
+ip access-list extended CAM01-OUT
+ permit ip host 10.44.150.10 host 10.44.110.2
+ deny ip any any
+!
+ip access-list extended CAM02-IN
+ permit ip host 10.44.111.2 host 10.44.150.10
+ deny ip any any
+!
+ip access-list extended CAM02-OUT
+ permit ip host 10.44.150.10 host 10.44.111.2
+ deny ip any any
+!
+access-list 19 permit host 10.44.199.10
+!
+line vty 0 4
+ access-class 19 in
+ login local
+ transport input ssh
+!
