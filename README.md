@@ -82,3 +82,7 @@ The script prompts for credentials or reads `ELV_SSH_USERNAME` and `ELV_SSH_PASS
 - [Cisco IOS 802.1Q inter-VLAN routing](https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/14976-50.html)
 - [Cisco IOS access control lists](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_data_acl/configuration/xe-16-6/sec-data-acl-xe-16-6-book.pdf)
 - [Netmiko Cisco IOS connection options](https://ktbyers.github.io/netmiko/docs/netmiko/cisco/cisco_ios.html)
+
+## License
+
+[MIT](LICENSE)
